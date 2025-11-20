@@ -1,0 +1,42 @@
+import os
+import pandas as pd
+import joblib
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_squared_error
+from xgboost import XGBRegressor
+
+# Loading Dataset
+data = pd.read_csv("resume_features.csv")
+
+# Assume last column is the target 'fit_score'
+X = data.iloc[:, :-1]  # Features (skills match, experience, etc.)
+y = data.iloc[:, -1]   # Target fit score
+
+# Split data into train and test sets
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Create XGBoost regressor
+xgb_regressor = XGBRegressor(
+    n_estimators=200,       # Number of trees
+    max_depth=6,            # Maximum depth of a tree
+    learning_rate=0.1,      # Step size shrinkage
+    objective='reg:squarederror',  # For regression
+    random_state=42
+)
+
+# Train the model
+xgb_regressor.fit(X_train, y_train)
+
+# Evaluate performance
+y_pred = xgb_regressor.predict(X_test)
+mse = mean_squared_error(y_test, y_pred)
+print(f"Test MSE: {mse:.4f}")
+
+# Save the trained model
+os.makedirs("models", exist_ok=True)
+model_path = "models/xgb_fit_regressor.joblib"
+joblib.dump(xgb_regressor, model_path)
+print(f"Trained XGBoost model saved at '{model_path}'")
+
