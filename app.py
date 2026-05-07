@@ -44,6 +44,7 @@ def compute_similarity(resume_text, jd_text):
     jd_vec = vectorize(jd_text)
     return float(util.cos_sim(res_vec, jd_vec)[0][0])
 
+# Our Streamlit App
 st.title("AI Resume–JD Matching System")
 st.write("Upload a resume PDF and paste a job description to get a match score!")
 
@@ -79,17 +80,6 @@ if st.button("Analyze"):
         st.warning("Medium Match — You can apply, but improving relevant skills will help.")
     else:
         st.success("Strong Match — Great fit! You should apply.")
-
-    # st.subheader("Quick Insights")
-    # if score < 40:
-    #     st.write("• Your resume has very few of the required skills.")
-    #     st.write("• Try to learn Docker, Kubernetes, AWS, and MLOps basics.")
-    # elif score < 70:
-    #     st.write("• You match some of the job requirements.")
-    #     st.write("• Learning CI/CD, cloud, and monitoring tools can improve your score.")
-    # else:
-    #     st.write("• Your skills match the job very well.")
-    #     st.write("• Strong overlap in ML, cloud, and deployment skills.")
 
     def get_random_skills(jd_skills, n=2):
         if not jd_skills:
